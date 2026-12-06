@@ -1,0 +1,31 @@
+{
+  "name": "otto.release.trust.decide",
+  "description": "Evaluate release trust decision from signature and provenance checks.",
+  "parameters": {
+    "type": "object",
+    "required": ["signatureOk", "packageProvenanceOk", "manifestProvenanceOk"],
+    "additionalProperties": false,
+    "properties": {
+      "signatureOk": { "type": "boolean" },
+      "packageProvenanceOk": { "type": "boolean" },
+      "manifestProvenanceOk": { "type": "boolean" },
+      "channel": { "type": "string" },
+      "allowedChannels": { "type": "array", "items": { "type": "string" } }
+    }
+  },
+  "returnType": {
+    "type": "object",
+    "required": ["ok", "channel", "checks", "failures", "decision"],
+    "additionalProperties": true
+  },
+  "errorTypes": ["OttoReleaseTrustDecideError"],
+  "permissions": ["otto:trust:read"],
+  "routing": {
+    "handlerModule": "ottoTrustTransactionHardening.mjs",
+    "handlerExport": "releaseTrustDecide",
+    "exposedAs": ["cli", "api"],
+    "http": { "method": "POST", "path": "/v1/commands/otto/release/trust/decide" },
+    "cli": { "group": "otto-release", "command": "trust-decide" },
+    "operationId": "ottoReleaseTrustDecide"
+  }
+}

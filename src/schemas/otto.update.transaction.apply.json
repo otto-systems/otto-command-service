@@ -1,0 +1,37 @@
+{
+  "name": "otto.update.transaction.apply",
+  "description": "Apply update using transactional safety and rollback-aware orchestration.",
+  "parameters": {
+    "type": "object",
+    "required": ["currentVersion", "targetVersion"],
+    "additionalProperties": false,
+    "properties": {
+      "currentVersion": { "type": "string" },
+      "targetVersion": { "type": "string" },
+      "fromChannel": { "type": "string" },
+      "channel": { "type": "string" },
+      "staleDays": { "type": "number", "default": 0 },
+      "maxStaleDays": { "type": "number", "default": 30 },
+      "repositories": { "type": "array", "items": { "type": "object" } },
+      "installRoot": { "type": "string" },
+      "includePaths": { "type": "array", "items": { "type": "string" } },
+      "dryRun": { "type": "boolean", "default": false },
+      "forceFail": { "type": "boolean", "default": false }
+    }
+  },
+  "returnType": {
+    "type": "object",
+    "required": ["ok", "transactionId", "stage"],
+    "additionalProperties": true
+  },
+  "errorTypes": ["OttoUpdateTransactionApplyError"],
+  "permissions": ["otto:transaction:write"],
+  "routing": {
+    "handlerModule": "ottoTrustTransactionHardening.mjs",
+    "handlerExport": "updateTransactionApply",
+    "exposedAs": ["cli", "api"],
+    "http": { "method": "POST", "path": "/v1/commands/otto/update/transaction/apply" },
+    "cli": { "group": "otto-update", "command": "transaction-apply" },
+    "operationId": "ottoUpdateTransactionApply"
+  }
+}

@@ -1,0 +1,31 @@
+{
+  "name": "otto.install.transaction.begin",
+  "description": "Begin an install/update transaction with optional safety backup.",
+  "parameters": {
+    "type": "object",
+    "required": [],
+    "additionalProperties": false,
+    "properties": {
+      "operation": { "type": "string" },
+      "autoBackup": { "type": "boolean", "default": true },
+      "includePaths": { "type": "array", "items": { "type": "string" } },
+      "dryRun": { "type": "boolean", "default": false },
+      "context": { "type": "object" }
+    }
+  },
+  "returnType": {
+    "type": "object",
+    "required": ["ok", "transactionId", "operation", "status", "startedAt"],
+    "additionalProperties": true
+  },
+  "errorTypes": ["OttoInstallTransactionBeginError"],
+  "permissions": ["otto:transaction:write"],
+  "routing": {
+    "handlerModule": "ottoTrustTransactionHardening.mjs",
+    "handlerExport": "installTransactionBegin",
+    "exposedAs": ["cli", "api"],
+    "http": { "method": "POST", "path": "/v1/commands/otto/install/transaction/begin" },
+    "cli": { "group": "otto-install", "command": "transaction-begin" },
+    "operationId": "ottoInstallTransactionBegin"
+  }
+}

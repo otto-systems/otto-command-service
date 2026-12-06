@@ -1,0 +1,27 @@
+{
+  "name": "otto.manifest.verify.provenance",
+  "description": "Verify install manifest provenance metadata and trust requirements.",
+  "parameters": {
+    "type": "object",
+    "required": ["manifestPath"],
+    "additionalProperties": false,
+    "properties": {
+      "manifestPath": { "type": "string" }
+    }
+  },
+  "returnType": {
+    "type": "object",
+    "required": ["ok", "manifestPath", "checks", "failures", "trustDecision"],
+    "additionalProperties": true
+  },
+  "errorTypes": ["OttoManifestVerifyProvenanceError"],
+  "permissions": ["otto:trust:read"],
+  "routing": {
+    "handlerModule": "ottoTrustTransactionHardening.mjs",
+    "handlerExport": "manifestVerifyProvenance",
+    "exposedAs": ["cli", "api"],
+    "http": { "method": "POST", "path": "/v1/commands/otto/manifest/verify/provenance" },
+    "cli": { "group": "otto-manifest", "command": "verify-provenance" },
+    "operationId": "ottoManifestVerifyProvenance"
+  }
+}

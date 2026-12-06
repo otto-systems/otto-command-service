@@ -1,0 +1,29 @@
+{
+  "name": "otto.install.transaction.abort",
+  "description": "Abort an active install/update transaction and optionally rollback.",
+  "parameters": {
+    "type": "object",
+    "required": ["transactionId"],
+    "additionalProperties": false,
+    "properties": {
+      "transactionId": { "type": "string" },
+      "reason": { "type": "string" },
+      "autoRollback": { "type": "boolean", "default": true }
+    }
+  },
+  "returnType": {
+    "type": "object",
+    "required": ["ok", "transactionId", "status"],
+    "additionalProperties": true
+  },
+  "errorTypes": ["OttoInstallTransactionAbortError"],
+  "permissions": ["otto:transaction:write"],
+  "routing": {
+    "handlerModule": "ottoTrustTransactionHardening.mjs",
+    "handlerExport": "installTransactionAbort",
+    "exposedAs": ["cli", "api"],
+    "http": { "method": "POST", "path": "/v1/commands/otto/install/transaction/abort" },
+    "cli": { "group": "otto-install", "command": "transaction-abort" },
+    "operationId": "ottoInstallTransactionAbort"
+  }
+}

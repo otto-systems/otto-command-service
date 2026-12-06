@@ -1,0 +1,29 @@
+{
+  "name": "otto.artifact.verify.signature",
+  "description": "Verify artifact signature and signer trust policy.",
+  "parameters": {
+    "type": "object",
+    "required": ["artifactPath", "signaturePath"],
+    "additionalProperties": false,
+    "properties": {
+      "artifactPath": { "type": "string" },
+      "signaturePath": { "type": "string" },
+      "allowedSigners": { "type": "array", "items": { "type": "string" } }
+    }
+  },
+  "returnType": {
+    "type": "object",
+    "required": ["ok", "artifactPath", "signaturePath", "checks", "failures", "trustDecision"],
+    "additionalProperties": true
+  },
+  "errorTypes": ["OttoArtifactVerifySignatureError"],
+  "permissions": ["otto:trust:read"],
+  "routing": {
+    "handlerModule": "ottoTrustTransactionHardening.mjs",
+    "handlerExport": "artifactVerifySignature",
+    "exposedAs": ["cli", "api"],
+    "http": { "method": "POST", "path": "/v1/commands/otto/artifact/verify/signature" },
+    "cli": { "group": "otto-artifact", "command": "verify-signature" },
+    "operationId": "ottoArtifactVerifySignature"
+  }
+}

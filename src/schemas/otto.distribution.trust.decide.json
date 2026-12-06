@@ -1,0 +1,30 @@
+{
+  "name": "otto.distribution.trust.decide",
+  "description": "Evaluate distribution trust decision per target platform requirements.",
+  "parameters": {
+    "type": "object",
+    "required": ["osTarget", "signatureOk"],
+    "additionalProperties": false,
+    "properties": {
+      "osTarget": { "type": "string" },
+      "signatureOk": { "type": "boolean" },
+      "notarizationOk": { "type": "boolean" },
+      "repositoryTrustOk": { "type": "boolean" }
+    }
+  },
+  "returnType": {
+    "type": "object",
+    "required": ["ok", "osTarget", "checks", "failures", "decision"],
+    "additionalProperties": true
+  },
+  "errorTypes": ["OttoDistributionTrustDecideError"],
+  "permissions": ["otto:trust:read"],
+  "routing": {
+    "handlerModule": "ottoTrustTransactionHardening.mjs",
+    "handlerExport": "distributionTrustDecide",
+    "exposedAs": ["cli", "api"],
+    "http": { "method": "POST", "path": "/v1/commands/otto/distribution/trust/decide" },
+    "cli": { "group": "otto-distribution", "command": "trust-decide" },
+    "operationId": "ottoDistributionTrustDecide"
+  }
+}

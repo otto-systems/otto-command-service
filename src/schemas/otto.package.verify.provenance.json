@@ -1,0 +1,28 @@
+{
+  "name": "otto.package.verify.provenance",
+  "description": "Verify package provenance metadata and trust requirements.",
+  "parameters": {
+    "type": "object",
+    "required": ["packagePath"],
+    "additionalProperties": false,
+    "properties": {
+      "packagePath": { "type": "string" },
+      "expectedRepository": { "type": "string" }
+    }
+  },
+  "returnType": {
+    "type": "object",
+    "required": ["ok", "packagePath", "checks", "failures", "trustDecision"],
+    "additionalProperties": true
+  },
+  "errorTypes": ["OttoPackageVerifyProvenanceError"],
+  "permissions": ["otto:trust:read"],
+  "routing": {
+    "handlerModule": "ottoTrustTransactionHardening.mjs",
+    "handlerExport": "packageVerifyProvenance",
+    "exposedAs": ["cli", "api"],
+    "http": { "method": "POST", "path": "/v1/commands/otto/package/verify/provenance" },
+    "cli": { "group": "otto-package", "command": "verify-provenance" },
+    "operationId": "ottoPackageVerifyProvenance"
+  }
+}

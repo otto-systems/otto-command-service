@@ -1,0 +1,30 @@
+{
+  "name": "otto.channel.policy.evaluate",
+  "description": "Evaluate release channel transition and staleness policy.",
+  "parameters": {
+    "type": "object",
+    "required": [],
+    "additionalProperties": false,
+    "properties": {
+      "fromChannel": { "type": "string" },
+      "toChannel": { "type": "string" },
+      "staleDays": { "type": "number", "default": 0 },
+      "maxStaleDays": { "type": "number", "default": 30 }
+    }
+  },
+  "returnType": {
+    "type": "object",
+    "required": ["ok", "fromChannel", "toChannel", "checks", "failures", "decision"],
+    "additionalProperties": true
+  },
+  "errorTypes": ["OttoChannelPolicyEvaluateError"],
+  "permissions": ["otto:transaction:read"],
+  "routing": {
+    "handlerModule": "ottoTrustTransactionHardening.mjs",
+    "handlerExport": "channelPolicyEvaluate",
+    "exposedAs": ["cli", "api"],
+    "http": { "method": "POST", "path": "/v1/commands/otto/channel/policy/evaluate" },
+    "cli": { "group": "otto-channel", "command": "policy-evaluate" },
+    "operationId": "ottoChannelPolicyEvaluate"
+  }
+}
