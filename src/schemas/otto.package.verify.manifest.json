@@ -1,0 +1,28 @@
+{
+  "name": "otto.package.verify.manifest",
+  "description": "Verify required manifest fields and basic package metadata integrity.",
+  "parameters": {
+    "type": "object",
+    "required": ["manifestPath"],
+    "additionalProperties": false,
+    "properties": {
+      "manifestPath": { "type": "string" },
+      "requiredFields": { "type": "array", "items": { "type": "string" } }
+    }
+  },
+  "returnType": {
+    "type": "object",
+    "required": ["ok", "manifestPath", "checks", "failures", "recovery"],
+    "additionalProperties": true
+  },
+  "errorTypes": ["OttoPackageVerificationError"],
+  "permissions": ["otto:package:read"],
+  "routing": {
+    "handlerModule": "ottoDeploymentCore.mjs",
+    "handlerExport": "packageVerifyManifest",
+    "exposedAs": ["cli", "api"],
+    "http": { "method": "POST", "path": "/v1/commands/otto/package/verify/manifest" },
+    "cli": { "group": "otto-package", "command": "verify-manifest" },
+    "operationId": "ottoPackageVerifyManifest"
+  }
+}

@@ -1,0 +1,38 @@
+{
+  "name": "otto.install.orchestrate",
+  "description": "Run Otto deployment core orchestration checks for validate/install/repair readiness.",
+  "parameters": {
+    "type": "object",
+    "required": [],
+    "additionalProperties": false,
+    "properties": {
+      "mode": { "type": "string", "enum": ["validate", "install", "repair"], "default": "validate" },
+      "dryRun": { "type": "boolean", "default": false },
+      "targetPlatform": { "type": "string" },
+      "targetArchitecture": { "type": "string" },
+      "requiredNodeVersion": { "type": "string" },
+      "requiredPythonVersion": { "type": "string" },
+      "requireNpm": { "type": "boolean" },
+      "requirePython": { "type": "boolean" },
+      "ottoPayloadPath": { "type": "string" },
+      "maestroPayloadPath": { "type": "string" },
+      "requiredPaths": { "type": "array", "items": { "type": "string" } },
+      "writablePaths": { "type": "array", "items": { "type": "string" } }
+    }
+  },
+  "returnType": {
+    "type": "object",
+    "required": ["ok", "mode", "dryRun", "orchestratedAt", "steps", "failures", "recovery", "target"],
+    "additionalProperties": true
+  },
+  "errorTypes": ["OttoInstallOrchestrationError"],
+  "permissions": ["otto:install:manage"],
+  "routing": {
+    "handlerModule": "ottoDeploymentCore.mjs",
+    "handlerExport": "installOrchestrate",
+    "exposedAs": ["cli", "api"],
+    "http": { "method": "POST", "path": "/v1/commands/otto/install/orchestrate" },
+    "cli": { "group": "otto-install", "command": "orchestrate" },
+    "operationId": "ottoInstallOrchestrate"
+  }
+}

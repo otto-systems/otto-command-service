@@ -1,0 +1,29 @@
+{
+  "name": "otto.artifact.verify.checksum",
+  "description": "Verify artifact checksum integrity using a supported digest algorithm.",
+  "parameters": {
+    "type": "object",
+    "required": ["artifactPath", "expectedDigest"],
+    "additionalProperties": false,
+    "properties": {
+      "artifactPath": { "type": "string" },
+      "expectedDigest": { "type": "string" },
+      "algorithm": { "type": "string", "enum": ["sha256"], "default": "sha256" }
+    }
+  },
+  "returnType": {
+    "type": "object",
+    "required": ["ok", "artifactPath", "algorithm", "expectedDigest", "actualDigest", "sizeBytes", "checks", "failures", "recovery"],
+    "additionalProperties": true
+  },
+  "errorTypes": ["OttoArtifactVerificationError"],
+  "permissions": ["otto:artifact:read"],
+  "routing": {
+    "handlerModule": "ottoDeploymentCore.mjs",
+    "handlerExport": "artifactVerifyChecksum",
+    "exposedAs": ["cli", "api"],
+    "http": { "method": "POST", "path": "/v1/commands/otto/artifact/verify/checksum" },
+    "cli": { "group": "otto-artifact", "command": "verify-checksum" },
+    "operationId": "ottoArtifactVerifyChecksum"
+  }
+}
