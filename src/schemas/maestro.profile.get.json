@@ -1,0 +1,49 @@
+{
+  "name": "maestro.profile.get",
+  "description": "Get an Agent Profile and optional version.",
+  "parameters": {
+    "type": "object",
+    "required": [
+      "profileId"
+    ],
+    "additionalProperties": false,
+    "properties": {
+      "profileId": {
+        "type": "string"
+      },
+      "version": {
+        "type": "string"
+      },
+      "actorId": {
+        "type": "string"
+      }
+    }
+  },
+  "returnType": {
+    "type": "object",
+    "additionalProperties": true
+  },
+  "errorTypes": [
+    "MaestroDomainCommandError"
+  ],
+  "permissions": [
+    "maestro:profile:read"
+  ],
+  "routing": {
+    "handlerModule": "maestroDomains.mjs",
+    "handlerExport": "profileGet",
+    "exposedAs": [
+      "cli",
+      "api"
+    ],
+    "http": {
+      "method": "POST",
+      "path": "/v1/commands/maestro.profile.get"
+    },
+    "cli": {
+      "group": "maestro-profile",
+      "command": "get"
+    },
+    "operationId": "profileGet"
+  }
+}

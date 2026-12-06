@@ -1,0 +1,49 @@
+{
+  "name": "maestro.profile.sandbox",
+  "description": "Transition an Agent Profile draft to Sandboxed Testing.",
+  "parameters": {
+    "type": "object",
+    "required": [
+      "profileId"
+    ],
+    "additionalProperties": false,
+    "properties": {
+      "profileId": {
+        "type": "string"
+      },
+      "reason": {
+        "type": "string"
+      },
+      "actorId": {
+        "type": "string"
+      }
+    }
+  },
+  "returnType": {
+    "type": "object",
+    "additionalProperties": true
+  },
+  "errorTypes": [
+    "MaestroDomainCommandError"
+  ],
+  "permissions": [
+    "maestro:profile:update"
+  ],
+  "routing": {
+    "handlerModule": "maestroDomains.mjs",
+    "handlerExport": "profileSandbox",
+    "exposedAs": [
+      "cli",
+      "api"
+    ],
+    "http": {
+      "method": "POST",
+      "path": "/v1/commands/maestro.profile.sandbox"
+    },
+    "cli": {
+      "group": "maestro-profile",
+      "command": "sandbox"
+    },
+    "operationId": "profileSandbox"
+  }
+}

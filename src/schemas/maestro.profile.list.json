@@ -1,0 +1,44 @@
+{
+  "name": "maestro.profile.list",
+  "description": "List Agent Profiles with optional filters.",
+  "parameters": {
+    "type": "object",
+    "required": [],
+    "additionalProperties": false,
+    "properties": {
+      "filter": {
+        "type": "object"
+      },
+      "actorId": {
+        "type": "string"
+      }
+    }
+  },
+  "returnType": {
+    "type": "object",
+    "additionalProperties": true
+  },
+  "errorTypes": [
+    "MaestroDomainCommandError"
+  ],
+  "permissions": [
+    "maestro:profile:read"
+  ],
+  "routing": {
+    "handlerModule": "maestroDomains.mjs",
+    "handlerExport": "profileList",
+    "exposedAs": [
+      "cli",
+      "api"
+    ],
+    "http": {
+      "method": "POST",
+      "path": "/v1/commands/maestro.profile.list"
+    },
+    "cli": {
+      "group": "maestro-profile",
+      "command": "list"
+    },
+    "operationId": "profileList"
+  }
+}

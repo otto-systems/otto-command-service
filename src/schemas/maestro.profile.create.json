@@ -1,0 +1,46 @@
+{
+  "name": "maestro.profile.create",
+  "description": "Create an Agent Profile draft.",
+  "parameters": {
+    "type": "object",
+    "required": [
+      "profile"
+    ],
+    "additionalProperties": false,
+    "properties": {
+      "profile": {
+        "type": "object"
+      },
+      "actorId": {
+        "type": "string"
+      }
+    }
+  },
+  "returnType": {
+    "type": "object",
+    "additionalProperties": true
+  },
+  "errorTypes": [
+    "MaestroDomainCommandError"
+  ],
+  "permissions": [
+    "maestro:profile:create"
+  ],
+  "routing": {
+    "handlerModule": "maestroDomains.mjs",
+    "handlerExport": "profileCreate",
+    "exposedAs": [
+      "cli",
+      "api"
+    ],
+    "http": {
+      "method": "POST",
+      "path": "/v1/commands/maestro.profile.create"
+    },
+    "cli": {
+      "group": "maestro-profile",
+      "command": "create"
+    },
+    "operationId": "profileCreate"
+  }
+}

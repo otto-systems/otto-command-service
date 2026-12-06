@@ -1,0 +1,46 @@
+{
+  "name": "maestro.profile.update",
+  "description": "Update an Agent Profile draft and create a new profile version.",
+  "parameters": {
+    "type": "object",
+    "required": [
+      "profile"
+    ],
+    "additionalProperties": false,
+    "properties": {
+      "profile": {
+        "type": "object"
+      },
+      "actorId": {
+        "type": "string"
+      }
+    }
+  },
+  "returnType": {
+    "type": "object",
+    "additionalProperties": true
+  },
+  "errorTypes": [
+    "MaestroDomainCommandError"
+  ],
+  "permissions": [
+    "maestro:profile:update"
+  ],
+  "routing": {
+    "handlerModule": "maestroDomains.mjs",
+    "handlerExport": "profileUpdate",
+    "exposedAs": [
+      "cli",
+      "api"
+    ],
+    "http": {
+      "method": "POST",
+      "path": "/v1/commands/maestro.profile.update"
+    },
+    "cli": {
+      "group": "maestro-profile",
+      "command": "update"
+    },
+    "operationId": "profileUpdate"
+  }
+}
