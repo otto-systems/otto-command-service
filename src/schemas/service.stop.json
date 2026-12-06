@@ -1,7 +1,17 @@
 {
   "name": "service.stop",
   "description": "Stop OttoUpdate service.",
-  "parameters": { "type": "object", "required": [], "additionalProperties": false, "properties": {} },
+  "parameters": {
+    "type": "object",
+    "required": [],
+    "additionalProperties": false,
+    "properties": {
+      "targetPlatform": { "type": "string" },
+      "serviceName": { "type": "string" },
+      "serviceLabel": { "type": "string" },
+      "dryRun": { "type": "boolean", "default": false }
+    }
+  },
   "returnType": { "type": "object", "required": ["ok", "message"], "additionalProperties": false, "properties": { "ok": { "type": "boolean" }, "message": { "type": "string" } } },
   "errorTypes": ["UnsupportedPlatformError", "ServiceCommandError"],
   "permissions": ["service:manage"],
