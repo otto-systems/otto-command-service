@@ -1,0 +1,27 @@
+{
+  "name": "otto.install.verify.manifest",
+  "description": "Verify install manifest structure and required repository metadata.",
+  "parameters": {
+    "type": "object",
+    "required": ["manifestPath"],
+    "additionalProperties": false,
+    "properties": {
+      "manifestPath": { "type": "string" }
+    }
+  },
+  "returnType": {
+    "type": "object",
+    "required": ["ok", "manifestPath", "checks", "failures", "recovery"],
+    "additionalProperties": true
+  },
+  "errorTypes": ["OttoInstallVerifyError"],
+  "permissions": ["otto:install:read"],
+  "routing": {
+    "handlerModule": "ottoAutonomousRemediation.mjs",
+    "handlerExport": "installVerifyManifest",
+    "exposedAs": ["cli", "api"],
+    "http": { "method": "POST", "path": "/v1/commands/otto/install/verify/manifest" },
+    "cli": { "group": "otto-install", "command": "verify-manifest" },
+    "operationId": "ottoInstallVerifyManifest"
+  }
+}

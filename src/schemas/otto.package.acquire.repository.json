@@ -1,0 +1,29 @@
+{
+  "name": "otto.package.acquire.repository",
+  "description": "Acquire or refresh a repository package from source control.",
+  "parameters": {
+    "type": "object",
+    "required": ["repository", "installRoot"],
+    "additionalProperties": false,
+    "properties": {
+      "repository": { "type": "object", "additionalProperties": true },
+      "installRoot": { "type": "string" },
+      "dryRun": { "type": "boolean", "default": false }
+    }
+  },
+  "returnType": {
+    "type": "object",
+    "required": ["ok", "repositoryId", "repoPath", "action", "message"],
+    "additionalProperties": true
+  },
+  "errorTypes": ["OttoPackageAcquireError"],
+  "permissions": ["otto:package:write"],
+  "routing": {
+    "handlerModule": "ottoAutonomousRemediation.mjs",
+    "handlerExport": "packageAcquireRepository",
+    "exposedAs": ["cli", "api"],
+    "http": { "method": "POST", "path": "/v1/commands/otto/package/acquire/repository" },
+    "cli": { "group": "otto-package", "command": "acquire-repository" },
+    "operationId": "ottoPackageAcquireRepository"
+  }
+}

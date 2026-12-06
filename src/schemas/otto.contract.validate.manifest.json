@@ -1,0 +1,28 @@
+{
+  "name": "otto.contract.validate.manifest",
+  "description": "Validate contract files referenced by an install manifest.",
+  "parameters": {
+    "type": "object",
+    "required": ["manifestPath", "installRoot"],
+    "additionalProperties": false,
+    "properties": {
+      "manifestPath": { "type": "string" },
+      "installRoot": { "type": "string" }
+    }
+  },
+  "returnType": {
+    "type": "object",
+    "required": ["ok", "manifestPath", "installRoot", "checks", "failures", "recovery"],
+    "additionalProperties": true
+  },
+  "errorTypes": ["OttoContractValidationError"],
+  "permissions": ["otto:contract:read"],
+  "routing": {
+    "handlerModule": "ottoAutonomousRemediation.mjs",
+    "handlerExport": "contractValidateManifest",
+    "exposedAs": ["cli", "api"],
+    "http": { "method": "POST", "path": "/v1/commands/otto/contract/validate/manifest" },
+    "cli": { "group": "otto-contract", "command": "validate-manifest" },
+    "operationId": "ottoContractValidateManifest"
+  }
+}

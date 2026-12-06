@@ -1,0 +1,31 @@
+{
+  "name": "otto.recovery.policy.evaluate",
+  "description": "Evaluate autonomous remediation policy action (retry, rollback, escalate).",
+  "parameters": {
+    "type": "object",
+    "required": [],
+    "additionalProperties": false,
+    "properties": {
+      "attemptCount": { "type": "integer" },
+      "maxAttempts": { "type": "integer" },
+      "rollbackAvailable": { "type": "boolean" },
+      "severity": { "type": "string" },
+      "failureClass": { "type": "string" }
+    }
+  },
+  "returnType": {
+    "type": "object",
+    "required": ["ok", "attemptCount", "maxAttempts", "severity", "failureClass", "rollbackAvailable", "action", "delaySeconds", "escalate", "reason"],
+    "additionalProperties": true
+  },
+  "errorTypes": ["OttoRecoveryPolicyError"],
+  "permissions": ["otto:recovery:read"],
+  "routing": {
+    "handlerModule": "ottoAutonomousRemediation.mjs",
+    "handlerExport": "recoveryPolicyEvaluate",
+    "exposedAs": ["cli", "api"],
+    "http": { "method": "POST", "path": "/v1/commands/otto/recovery/policy/evaluate" },
+    "cli": { "group": "otto-recovery", "command": "policy-evaluate" },
+    "operationId": "ottoRecoveryPolicyEvaluate"
+  }
+}

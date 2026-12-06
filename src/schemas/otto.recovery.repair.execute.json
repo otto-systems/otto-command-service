@@ -1,0 +1,32 @@
+{
+  "name": "otto.recovery.repair.execute",
+  "description": "Execute autonomous remediation repair flow for install manifests.",
+  "parameters": {
+    "type": "object",
+    "required": ["manifestPath"],
+    "additionalProperties": false,
+    "properties": {
+      "manifestPath": { "type": "string" },
+      "installRoot": { "type": "string" },
+      "mode": { "type": "string", "enum": ["install", "repair", "validate"], "default": "repair" },
+      "dryRun": { "type": "boolean", "default": false },
+      "maxAttempts": { "type": "integer", "default": 3 },
+      "autoRollback": { "type": "boolean", "default": true }
+    }
+  },
+  "returnType": {
+    "type": "object",
+    "required": ["ok", "mode", "verification", "acquisitions", "contractValidation", "rollback", "policy"],
+    "additionalProperties": true
+  },
+  "errorTypes": ["OttoRecoveryRepairError"],
+  "permissions": ["otto:recovery:write"],
+  "routing": {
+    "handlerModule": "ottoAutonomousRemediation.mjs",
+    "handlerExport": "recoveryRepairExecute",
+    "exposedAs": ["cli", "api"],
+    "http": { "method": "POST", "path": "/v1/commands/otto/recovery/repair/execute" },
+    "cli": { "group": "otto-recovery", "command": "repair-execute" },
+    "operationId": "ottoRecoveryRepairExecute"
+  }
+}
