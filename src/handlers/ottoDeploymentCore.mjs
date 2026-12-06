@@ -340,6 +340,10 @@ export async function installOrchestrate(params = {}) {
     path.join(maestroRoot, "installer", "hooks", "pre-update.sh"),
     path.join(maestroRoot, "installer", "hooks", "post-update.sh")
   ];
+  const shouldManageRecovery = mode === "install" || mode === "repair";
+  const autoRollbackOnFailure = params.autoRollbackOnFailure !== false;
+  let backupSnapshot = null;
+  let rollbackResult = null;
 
   const host = await envValidateHost(params);
   const runtime = await envValidateRuntime({
@@ -377,6 +381,23 @@ export async function installOrchestrate(params = {}) {
     { step: "hooks.verify", ok: hookChecks.every((entry) => entry.ok), detail: hookChecks.filter((entry) => !entry.ok).map((entry) => entry.detail) }
   ];
 
+  if (shouldManageRecovery) {
+    const recoveryModule = await import("./ottoRecoveryCore.mjs");
+    backupSnapshot = await recoveryModule.backupCreateSnapshot({
+      category: mode,
+      reason: `auto-${mode}-preflight`,
+      includePaths: [ottoPayloadPath, maestroPayloadPath, ...hooks],
+      dryRun
+    });
+    stepSummary.push({
+      step: "backup.create.snapshot",
+      ok: backupSnapshot.ok,
+      detail: backupSnapshot.ok
+        ? [`Snapshot ${backupSnapshot.snapshotId} created (${backupSnapshot.state})`]
+        : ["Snapshot creation failed"]
+    });
+  }
+
   const failures = [
     ...host.failures,
     ...runtime.failures,
@@ -399,8 +420,29 @@ export async function installOrchestrate(params = {}) {
     target: {
       ottoPayloadPath,
       maestroPayloadPath
+    },
+    recoveryFlow: {
+      backupSnapshot
     }
   };
+
+  if (!ok && shouldManageRecovery && autoRollbackOnFailure && backupSnapshot?.snapshotId) {
+    const recoveryModule = await import("./ottoRecoveryCore.mjs");
+    rollbackResult = await recoveryModule.rollbackExecuteState({
+      snapshotId: backupSnapshot.snapshotId,
+      dryRun,
+      trigger: "install-orchestration-validation-failure",
+      reason: `Automatic rollback for ${mode} validation failure`
+    });
+    stepSummary.push({
+      step: "rollback.execute.state",
+      ok: rollbackResult.ok,
+      detail: rollbackResult.ok
+        ? [`Rollback ${rollbackResult.rollbackId} completed`]
+        : ["Rollback validation or restore failed"]
+    });
+    result.recoveryFlow.rollback = rollbackResult;
+  }
 
   if (!dryRun) {
     await writeJsonState("otto-install-orchestration-state.json", result);

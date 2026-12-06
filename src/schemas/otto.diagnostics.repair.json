@@ -1,0 +1,24 @@
+{
+  "name": "otto.diagnostics.repair",
+  "description": "Attempt install lifecycle repair from Diagnostics using Otto Maestro repair tooling.",
+  "parameters": {
+    "type": "object",
+    "additionalProperties": false,
+    "properties": {
+      "packageId": { "type": "string" },
+      "dryRun": { "type": "boolean", "default": false },
+      "autoRollback": { "type": "boolean", "default": true }
+    }
+  },
+  "returnType": { "type": "object", "required": ["ok", "packageId", "repair", "result", "packages"] },
+  "errorTypes": ["DiagnosticsRepairError"],
+  "permissions": ["diagnostics:execute"],
+  "routing": {
+    "handlerModule": "ottoDiagnostics.mjs",
+    "handlerExport": "repair",
+    "exposedAs": ["api", "cli"],
+    "http": { "method": "POST", "path": "/v1/commands/otto/diagnostics/repair" },
+    "cli": { "group": "otto", "command": "diagnostics repair" },
+    "operationId": "ottoDiagnosticsRepair"
+  }
+}

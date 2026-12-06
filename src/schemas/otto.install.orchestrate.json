@@ -14,6 +14,7 @@
       "requiredPythonVersion": { "type": "string" },
       "requireNpm": { "type": "boolean" },
       "requirePython": { "type": "boolean" },
+      "autoRollbackOnFailure": { "type": "boolean", "default": true },
       "ottoPayloadPath": { "type": "string" },
       "maestroPayloadPath": { "type": "string" },
       "requiredPaths": { "type": "array", "items": { "type": "string" } },

@@ -1,0 +1,30 @@
+{
+  "name": "otto.backup.create.snapshot",
+  "description": "Create a recovery snapshot for deployment and lifecycle rollback.",
+  "parameters": {
+    "type": "object",
+    "required": [],
+    "additionalProperties": false,
+    "properties": {
+      "category": { "type": "string" },
+      "reason": { "type": "string" },
+      "includePaths": { "type": "array", "items": { "type": "string" } },
+      "dryRun": { "type": "boolean", "default": false }
+    }
+  },
+  "returnType": {
+    "type": "object",
+    "required": ["ok", "snapshotId", "category", "reason", "createdAt", "dryRun", "summary", "state"],
+    "additionalProperties": true
+  },
+  "errorTypes": ["OttoBackupCreateError"],
+  "permissions": ["otto:recovery:write"],
+  "routing": {
+    "handlerModule": "ottoRecoveryCore.mjs",
+    "handlerExport": "backupCreateSnapshot",
+    "exposedAs": ["cli", "api"],
+    "http": { "method": "POST", "path": "/v1/commands/otto/backup/create/snapshot" },
+    "cli": { "group": "otto-backup", "command": "create-snapshot" },
+    "operationId": "ottoBackupCreateSnapshot"
+  }
+}

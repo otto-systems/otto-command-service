@@ -1,0 +1,28 @@
+{
+  "name": "otto.restore.execute.snapshot",
+  "description": "Restore files from a recovery snapshot.",
+  "parameters": {
+    "type": "object",
+    "required": ["snapshotId"],
+    "additionalProperties": false,
+    "properties": {
+      "snapshotId": { "type": "string" },
+      "dryRun": { "type": "boolean", "default": false }
+    }
+  },
+  "returnType": {
+    "type": "object",
+    "required": ["ok", "snapshotId", "snapshotPath", "dryRun", "restoredAt", "restoredPathCount", "removedPathCount", "restoredPaths", "removedPaths"],
+    "additionalProperties": true
+  },
+  "errorTypes": ["OttoRestoreExecuteError"],
+  "permissions": ["otto:recovery:write"],
+  "routing": {
+    "handlerModule": "ottoRecoveryCore.mjs",
+    "handlerExport": "restoreExecuteSnapshot",
+    "exposedAs": ["cli", "api"],
+    "http": { "method": "POST", "path": "/v1/commands/otto/restore/execute/snapshot" },
+    "cli": { "group": "otto-restore", "command": "execute-snapshot" },
+    "operationId": "ottoRestoreExecuteSnapshot"
+  }
+}

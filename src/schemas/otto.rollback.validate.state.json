@@ -1,0 +1,27 @@
+{
+  "name": "otto.rollback.validate.state",
+  "description": "Validate rollback readiness against available recovery snapshots.",
+  "parameters": {
+    "type": "object",
+    "required": [],
+    "additionalProperties": false,
+    "properties": {
+      "snapshotId": { "type": "string" }
+    }
+  },
+  "returnType": {
+    "type": "object",
+    "required": ["ok", "snapshotId", "checks", "failures", "recovery"],
+    "additionalProperties": true
+  },
+  "errorTypes": ["OttoRollbackValidateError"],
+  "permissions": ["otto:recovery:read"],
+  "routing": {
+    "handlerModule": "ottoRecoveryCore.mjs",
+    "handlerExport": "rollbackValidateState",
+    "exposedAs": ["cli", "api"],
+    "http": { "method": "POST", "path": "/v1/commands/otto/rollback/validate/state" },
+    "cli": { "group": "otto-rollback", "command": "validate-state" },
+    "operationId": "ottoRollbackValidateState"
+  }
+}

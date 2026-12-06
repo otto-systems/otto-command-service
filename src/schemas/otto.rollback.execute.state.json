@@ -1,0 +1,30 @@
+{
+  "name": "otto.rollback.execute.state",
+  "description": "Execute rollback by restoring a recovery snapshot.",
+  "parameters": {
+    "type": "object",
+    "required": [],
+    "additionalProperties": false,
+    "properties": {
+      "snapshotId": { "type": "string" },
+      "trigger": { "type": "string" },
+      "reason": { "type": "string" },
+      "dryRun": { "type": "boolean", "default": false }
+    }
+  },
+  "returnType": {
+    "type": "object",
+    "required": ["ok", "rollbackId", "snapshotId", "trigger", "reason", "dryRun", "validation", "restore"],
+    "additionalProperties": true
+  },
+  "errorTypes": ["OttoRollbackExecuteError"],
+  "permissions": ["otto:recovery:write"],
+  "routing": {
+    "handlerModule": "ottoRecoveryCore.mjs",
+    "handlerExport": "rollbackExecuteState",
+    "exposedAs": ["cli", "api"],
+    "http": { "method": "POST", "path": "/v1/commands/otto/rollback/execute/state" },
+    "cli": { "group": "otto-rollback", "command": "execute-state" },
+    "operationId": "ottoRollbackExecuteState"
+  }
+}
