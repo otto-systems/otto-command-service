@@ -49,6 +49,8 @@ export async function executeCommand(commandName: string, params: Record<string,
 		throw new Error(`Unknown command: ${commandName}`);
 	}
 
+	validateCommandParameters(schema, params);
+
 	const modulePath = path.join(commandHandlersPath(), schema.routing.handlerModule);
 	const mod = await import(pathToFileURL(modulePath).href);
 	const fn = mod[schema.routing.handlerExport];
@@ -58,4 +60,49 @@ export async function executeCommand(commandName: string, params: Record<string,
 	}
 
 	return fn(params);
+}
+
+function validateCommandParameters(schema: CommandSchema, params: Record<string, unknown>): void {
+	const parameterSchema = schema.parameters;
+	const required = Array.isArray(parameterSchema.required)
+		? parameterSchema.required as string[]
+		: [];
+	for (const name of required) {
+		if (!(name in params)) {
+			throw new Error(`Missing required parameter '${name}' for command ${schema.name}`);
+		}
+	}
+
+	if (parameterSchema.additionalProperties === false) {
+		const allowed = parameterSchema.properties && typeof parameterSchema.properties === "object"
+			? Object.keys(parameterSchema.properties as Record<string, unknown>)
+			: [];
+		const allowedSet = new Set(allowed);
+		for (const name of Object.keys(params)) {
+			if (!allowedSet.has(name)) {
+				throw new Error(`Unexpected parameter '${name}' for command ${schema.name}`);
+			}
+		}
+	}
+
+	const properties = parameterSchema.properties && typeof parameterSchema.properties === "object"
+		? parameterSchema.properties as Record<string, { type?: string }>
+		: {};
+	for (const [name, value] of Object.entries(params)) {
+		const property = properties[name];
+		if (!property?.type) {
+			continue;
+		}
+		const valid =
+			property.type === "string" ? typeof value === "string"
+			: property.type === "integer" ? Number.isInteger(value)
+			: property.type === "number" ? typeof value === "number"
+			: property.type === "boolean" ? typeof value === "boolean"
+			: property.type === "object" ? value !== null && typeof value === "object" && !Array.isArray(value)
+			: property.type === "array" ? Array.isArray(value)
+			: true;
+		if (!valid) {
+			throw new Error(`Invalid parameter '${name}' for command ${schema.name}: expected ${property.type}`);
+		}
+	}
 }

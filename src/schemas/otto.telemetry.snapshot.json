@@ -1,0 +1,16 @@
+{
+  "name": "otto.telemetry.snapshot",
+  "description": "Collect a live host and Otto runtime telemetry snapshot.",
+  "parameters": { "type": "object", "additionalProperties": false, "properties": {} },
+  "returnType": { "type": "object", "required": ["ok", "collectedAt", "network", "cpu", "memory", "storage", "gpu", "runtime"] },
+  "errorTypes": ["TelemetryError"],
+  "permissions": ["telemetry:read"],
+  "routing": {
+    "handlerModule": "ottoTelemetry.mjs",
+    "handlerExport": "snapshot",
+    "exposedAs": ["api", "cli"],
+    "http": { "method": "GET", "path": "/v1/commands/otto/telemetry/snapshot" },
+    "cli": { "group": "otto", "command": "telemetry snapshot" },
+    "operationId": "ottoTelemetrySnapshot"
+  }
+}

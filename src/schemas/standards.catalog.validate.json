@@ -1,0 +1,34 @@
+{
+  "name": "standards.catalog.validate",
+  "description": "Validate standards tables and cross-table constraints.",
+  "parameters": {
+    "type": "object",
+    "required": [],
+    "additionalProperties": false,
+    "properties": {
+      "standards_catalog": { "type": "array", "items": { "type": "object", "additionalProperties": true } },
+      "nad_anchor": { "type": "array", "items": { "type": "object", "additionalProperties": true } },
+      "crosswalk_matches": { "type": "array", "items": { "type": "object", "additionalProperties": true } }
+    }
+  },
+  "returnType": {
+    "type": "object",
+    "required": ["ok", "issues", "checkedAt"],
+    "additionalProperties": false,
+    "properties": {
+      "ok": { "type": "boolean" },
+      "issues": { "type": "array", "items": { "type": "object", "additionalProperties": true } },
+      "checkedAt": { "type": "string" }
+    }
+  },
+  "errorTypes": ["StandardsCatalogValidateError"],
+  "permissions": ["standards:read"],
+  "routing": {
+    "handlerModule": "standardsCatalogValidate.mjs",
+    "handlerExport": "handle",
+    "exposedAs": ["cli", "api"],
+    "http": { "method": "POST", "path": "/v1/commands/standards/catalog/validate" },
+    "cli": { "group": "standards", "command": "catalog-validate" },
+    "operationId": "standardsCatalogValidate"
+  }
+}

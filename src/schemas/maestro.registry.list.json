@@ -1,0 +1,44 @@
+{
+  "name": "maestro.registry.list",
+  "description": "List canonical registry resources with optional filters.",
+  "parameters": {
+    "type": "object",
+    "required": [],
+    "additionalProperties": false,
+    "properties": {
+      "filter": {
+        "type": "object"
+      },
+      "actorId": {
+        "type": "string"
+      }
+    }
+  },
+  "returnType": {
+    "type": "object",
+    "additionalProperties": true
+  },
+  "errorTypes": [
+    "MaestroDomainCommandError"
+  ],
+  "permissions": [
+    "maestro:registry:list"
+  ],
+  "routing": {
+    "handlerModule": "maestroDomains.mjs",
+    "handlerExport": "registryList",
+    "exposedAs": [
+      "cli",
+      "api"
+    ],
+    "http": {
+      "method": "POST",
+      "path": "/v1/commands/maestro.registry.list"
+    },
+    "cli": {
+      "group": "maestro-registry",
+      "command": "list"
+    },
+    "operationId": "registryList"
+  }
+}

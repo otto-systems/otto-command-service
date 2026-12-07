@@ -1,0 +1,53 @@
+{
+  "name": "maestro.registry.deprecate",
+  "description": "Deprecate an active canonical resource.",
+  "parameters": {
+    "type": "object",
+    "required": [
+      "resourceId",
+      "version"
+    ],
+    "additionalProperties": false,
+    "properties": {
+      "resourceId": {
+        "type": "string"
+      },
+      "version": {
+        "type": "string"
+      },
+      "reason": {
+        "type": "string"
+      },
+      "actorId": {
+        "type": "string"
+      }
+    }
+  },
+  "returnType": {
+    "type": "object",
+    "additionalProperties": true
+  },
+  "errorTypes": [
+    "MaestroDomainCommandError"
+  ],
+  "permissions": [
+    "maestro:registry:deprecate"
+  ],
+  "routing": {
+    "handlerModule": "maestroDomains.mjs",
+    "handlerExport": "registryDeprecate",
+    "exposedAs": [
+      "cli",
+      "api"
+    ],
+    "http": {
+      "method": "POST",
+      "path": "/v1/commands/maestro.registry.deprecate"
+    },
+    "cli": {
+      "group": "maestro-registry",
+      "command": "deprecate"
+    },
+    "operationId": "registryDeprecate"
+  }
+}

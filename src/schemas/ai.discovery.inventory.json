@@ -1,0 +1,29 @@
+{
+  "name": "ai.discovery.inventory",
+  "description": "Read the persisted AI discovery inventory.",
+  "parameters": {
+    "type": "object",
+    "required": [],
+    "additionalProperties": false,
+    "properties": {}
+  },
+  "returnType": {
+    "type": "object",
+    "required": ["ok", "nodes"],
+    "additionalProperties": true,
+    "properties": {
+      "ok": { "type": "boolean" },
+      "nodes": { "type": "array" }
+    }
+  },
+  "errorTypes": ["DiscoveryCommandError"],
+  "permissions": ["ai-discovery:read"],
+  "routing": {
+    "handlerModule": "aiDiscovery.mjs",
+    "handlerExport": "inventory",
+    "exposedAs": ["cli", "api"],
+    "http": { "method": "GET", "path": "/v1/commands/ai/discovery/inventory" },
+    "cli": { "group": "ai", "command": "discovery inventory" },
+    "operationId": "aiDiscoveryInventory"
+  }
+}

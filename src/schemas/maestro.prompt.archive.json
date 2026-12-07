@@ -1,0 +1,49 @@
+{
+  "name": "maestro.prompt.archive",
+  "description": "Archive a deprecated prompt.",
+  "parameters": {
+    "type": "object",
+    "required": [
+      "promptId"
+    ],
+    "additionalProperties": false,
+    "properties": {
+      "promptId": {
+        "type": "string"
+      },
+      "reason": {
+        "type": "string"
+      },
+      "actorId": {
+        "type": "string"
+      }
+    }
+  },
+  "returnType": {
+    "type": "object",
+    "additionalProperties": true
+  },
+  "errorTypes": [
+    "MaestroDomainCommandError"
+  ],
+  "permissions": [
+    "maestro:prompt:archive"
+  ],
+  "routing": {
+    "handlerModule": "maestroDomains.mjs",
+    "handlerExport": "promptArchive",
+    "exposedAs": [
+      "cli",
+      "api"
+    ],
+    "http": {
+      "method": "POST",
+      "path": "/v1/commands/maestro.prompt.archive"
+    },
+    "cli": {
+      "group": "maestro-prompt",
+      "command": "archive"
+    },
+    "operationId": "promptArchive"
+  }
+}

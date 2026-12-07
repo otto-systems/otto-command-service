@@ -1,0 +1,38 @@
+{
+  "name": "standards.search",
+  "description": "Search NAD and external standards with optional filters.",
+  "parameters": {
+    "type": "object",
+    "required": ["query"],
+    "additionalProperties": false,
+    "properties": {
+      "query": { "type": "string" },
+      "subject": { "type": "string" },
+      "framework_family": { "type": "string" },
+      "state_code": { "type": "string" },
+      "limit": { "type": "number", "default": 100 },
+      "standards_catalog": { "type": "array", "items": { "type": "object", "additionalProperties": true } },
+      "nad_anchor": { "type": "array", "items": { "type": "object", "additionalProperties": true } },
+      "crosswalk_matches": { "type": "array", "items": { "type": "object", "additionalProperties": true } }
+    }
+  },
+  "returnType": {
+    "type": "object",
+    "required": ["count", "results"],
+    "additionalProperties": false,
+    "properties": {
+      "count": { "type": "number" },
+      "results": { "type": "array", "items": { "type": "object", "additionalProperties": true } }
+    }
+  },
+  "errorTypes": ["StandardsSearchError"],
+  "permissions": ["standards:read"],
+  "routing": {
+    "handlerModule": "standardsSearch.mjs",
+    "handlerExport": "handle",
+    "exposedAs": ["cli", "api"],
+    "http": { "method": "POST", "path": "/v1/commands/standards/search" },
+    "cli": { "group": "standards", "command": "search" },
+    "operationId": "standardsSearch"
+  }
+}

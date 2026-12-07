@@ -1,0 +1,50 @@
+{
+  "name": "maestro.context.serialize",
+  "description": "Serialize an exact context version.",
+  "parameters": {
+    "type": "object",
+    "required": [
+      "contextId",
+      "version"
+    ],
+    "additionalProperties": false,
+    "properties": {
+      "contextId": {
+        "type": "string"
+      },
+      "version": {
+        "type": "string"
+      },
+      "actorId": {
+        "type": "string"
+      }
+    }
+  },
+  "returnType": {
+    "type": "object",
+    "additionalProperties": true
+  },
+  "errorTypes": [
+    "MaestroDomainCommandError"
+  ],
+  "permissions": [
+    "maestro:context:serialize"
+  ],
+  "routing": {
+    "handlerModule": "maestroDomains.mjs",
+    "handlerExport": "contextSerialize",
+    "exposedAs": [
+      "cli",
+      "api"
+    ],
+    "http": {
+      "method": "POST",
+      "path": "/v1/commands/maestro.context.serialize"
+    },
+    "cli": {
+      "group": "maestro-context",
+      "command": "serialize"
+    },
+    "operationId": "contextSerialize"
+  }
+}

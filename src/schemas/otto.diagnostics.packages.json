@@ -1,0 +1,16 @@
+{
+  "name": "otto.diagnostics.packages",
+  "description": "List installed diagnostic packages.",
+  "parameters": { "type": "object", "additionalProperties": false, "properties": {} },
+  "returnType": { "type": "object", "required": ["ok", "packages"] },
+  "errorTypes": ["DiagnosticsStorageError"],
+  "permissions": ["diagnostics:read"],
+  "routing": {
+    "handlerModule": "ottoDiagnostics.mjs",
+    "handlerExport": "listPackages",
+    "exposedAs": ["api", "cli"],
+    "http": { "method": "GET", "path": "/v1/commands/otto/diagnostics/packages" },
+    "cli": { "group": "otto", "command": "diagnostics packages" },
+    "operationId": "ottoDiagnosticsPackages"
+  }
+}

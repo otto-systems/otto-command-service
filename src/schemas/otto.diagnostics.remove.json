@@ -1,0 +1,21 @@
+{
+  "name": "otto.diagnostics.remove",
+  "description": "Remove an installed diagnostic package.",
+  "parameters": {
+    "type": "object",
+    "required": ["packageId"],
+    "additionalProperties": false,
+    "properties": { "packageId": { "type": "string" } }
+  },
+  "returnType": { "type": "object", "required": ["ok", "packageId", "packages"] },
+  "errorTypes": ["DiagnosticsPackageError"],
+  "permissions": ["diagnostics:write"],
+  "routing": {
+    "handlerModule": "ottoDiagnostics.mjs",
+    "handlerExport": "remove",
+    "exposedAs": ["api", "cli"],
+    "http": { "method": "POST", "path": "/v1/commands/otto/diagnostics/remove" },
+    "cli": { "group": "otto", "command": "diagnostics remove" },
+    "operationId": "ottoDiagnosticsRemove"
+  }
+}

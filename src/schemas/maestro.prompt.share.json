@@ -1,0 +1,49 @@
+{
+  "name": "maestro.prompt.share",
+  "description": "Share a validated prompt draft.",
+  "parameters": {
+    "type": "object",
+    "required": [
+      "promptId"
+    ],
+    "additionalProperties": false,
+    "properties": {
+      "promptId": {
+        "type": "string"
+      },
+      "reason": {
+        "type": "string"
+      },
+      "actorId": {
+        "type": "string"
+      }
+    }
+  },
+  "returnType": {
+    "type": "object",
+    "additionalProperties": true
+  },
+  "errorTypes": [
+    "MaestroDomainCommandError"
+  ],
+  "permissions": [
+    "maestro:prompt:share"
+  ],
+  "routing": {
+    "handlerModule": "maestroDomains.mjs",
+    "handlerExport": "promptShare",
+    "exposedAs": [
+      "cli",
+      "api"
+    ],
+    "http": {
+      "method": "POST",
+      "path": "/v1/commands/maestro.prompt.share"
+    },
+    "cli": {
+      "group": "maestro-prompt",
+      "command": "share"
+    },
+    "operationId": "promptShare"
+  }
+}

@@ -1,0 +1,54 @@
+{
+  "name": "maestro.prompt.render",
+  "description": "Render a prompt with explicit preview values.",
+  "parameters": {
+    "type": "object",
+    "required": [
+      "promptId",
+      "version",
+      "values"
+    ],
+    "additionalProperties": false,
+    "properties": {
+      "promptId": {
+        "type": "string"
+      },
+      "version": {
+        "type": "string"
+      },
+      "values": {
+        "type": "object"
+      },
+      "actorId": {
+        "type": "string"
+      }
+    }
+  },
+  "returnType": {
+    "type": "object",
+    "additionalProperties": true
+  },
+  "errorTypes": [
+    "MaestroDomainCommandError"
+  ],
+  "permissions": [
+    "maestro:prompt:render"
+  ],
+  "routing": {
+    "handlerModule": "maestroDomains.mjs",
+    "handlerExport": "promptRender",
+    "exposedAs": [
+      "cli",
+      "api"
+    ],
+    "http": {
+      "method": "POST",
+      "path": "/v1/commands/maestro.prompt.render"
+    },
+    "cli": {
+      "group": "maestro-prompt",
+      "command": "render"
+    },
+    "operationId": "promptRender"
+  }
+}

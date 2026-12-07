@@ -1,0 +1,16 @@
+{
+  "name": "otto.logs.settings.get",
+  "description": "Read persisted Otto log retention settings.",
+  "parameters": { "type": "object", "additionalProperties": false, "properties": {} },
+  "returnType": { "type": "object", "required": ["ok", "settings"] },
+  "errorTypes": ["LogSettingsError"],
+  "permissions": ["logs:read"],
+  "routing": {
+    "handlerModule": "ottoLogSettings.mjs",
+    "handlerExport": "get",
+    "exposedAs": ["api", "cli"],
+    "http": { "method": "GET", "path": "/v1/commands/otto/logs/settings/get" },
+    "cli": { "group": "otto", "command": "logs settings get" },
+    "operationId": "ottoLogsSettingsGet"
+  }
+}

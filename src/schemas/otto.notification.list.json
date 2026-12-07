@@ -1,0 +1,27 @@
+{
+  "name": "otto.notification.list",
+  "description": "Read recent persistent Otto notification entries.",
+  "parameters": {
+    "type": "object",
+    "required": [],
+    "additionalProperties": false,
+    "properties": {
+      "limit": { "type": "integer" }
+    }
+  },
+  "returnType": {
+    "type": "object",
+    "required": ["ok", "entries"],
+    "additionalProperties": true
+  },
+  "errorTypes": ["NotificationError"],
+  "permissions": ["notifications:read"],
+  "routing": {
+    "handlerModule": "ottoNotification.mjs",
+    "handlerExport": "list",
+    "exposedAs": ["api", "cli"],
+    "http": { "method": "GET", "path": "/v1/commands/otto/notification/list" },
+    "cli": { "group": "otto", "command": "notification list" },
+    "operationId": "ottoNotificationList"
+  }
+}

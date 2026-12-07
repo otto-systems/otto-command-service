@@ -1,0 +1,46 @@
+{
+  "name": "maestro.workbench.create",
+  "description": "Create a Workbench composition session.",
+  "parameters": {
+    "type": "object",
+    "required": [
+      "session"
+    ],
+    "additionalProperties": false,
+    "properties": {
+      "session": {
+        "type": "object"
+      },
+      "actorId": {
+        "type": "string"
+      }
+    }
+  },
+  "returnType": {
+    "type": "object",
+    "additionalProperties": true
+  },
+  "errorTypes": [
+    "MaestroDomainCommandError"
+  ],
+  "permissions": [
+    "maestro:workbench:create"
+  ],
+  "routing": {
+    "handlerModule": "maestroDomains.mjs",
+    "handlerExport": "workbenchCreate",
+    "exposedAs": [
+      "cli",
+      "api"
+    ],
+    "http": {
+      "method": "POST",
+      "path": "/v1/commands/maestro.workbench.create"
+    },
+    "cli": {
+      "group": "maestro-workbench",
+      "command": "create"
+    },
+    "operationId": "workbenchCreate"
+  }
+}

@@ -1,0 +1,41 @@
+{
+  "name": "maestro.registry.health",
+  "description": "Report canonical registry lifecycle and health counts.",
+  "parameters": {
+    "type": "object",
+    "required": [],
+    "additionalProperties": false,
+    "properties": {
+      "actorId": {
+        "type": "string"
+      }
+    }
+  },
+  "returnType": {
+    "type": "object",
+    "additionalProperties": true
+  },
+  "errorTypes": [
+    "MaestroDomainCommandError"
+  ],
+  "permissions": [
+    "maestro:registry:health"
+  ],
+  "routing": {
+    "handlerModule": "maestroDomains.mjs",
+    "handlerExport": "registryHealth",
+    "exposedAs": [
+      "cli",
+      "api"
+    ],
+    "http": {
+      "method": "POST",
+      "path": "/v1/commands/maestro.registry.health"
+    },
+    "cli": {
+      "group": "maestro-registry",
+      "command": "health"
+    },
+    "operationId": "registryHealth"
+  }
+}

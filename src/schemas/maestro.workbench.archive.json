@@ -1,0 +1,49 @@
+{
+  "name": "maestro.workbench.archive",
+  "description": "Archive a Workbench session.",
+  "parameters": {
+    "type": "object",
+    "required": [
+      "sessionId"
+    ],
+    "additionalProperties": false,
+    "properties": {
+      "sessionId": {
+        "type": "string"
+      },
+      "reason": {
+        "type": "string"
+      },
+      "actorId": {
+        "type": "string"
+      }
+    }
+  },
+  "returnType": {
+    "type": "object",
+    "additionalProperties": true
+  },
+  "errorTypes": [
+    "MaestroDomainCommandError"
+  ],
+  "permissions": [
+    "maestro:workbench:archive"
+  ],
+  "routing": {
+    "handlerModule": "maestroDomains.mjs",
+    "handlerExport": "workbenchArchive",
+    "exposedAs": [
+      "cli",
+      "api"
+    ],
+    "http": {
+      "method": "POST",
+      "path": "/v1/commands/maestro.workbench.archive"
+    },
+    "cli": {
+      "group": "maestro-workbench",
+      "command": "archive"
+    },
+    "operationId": "workbenchArchive"
+  }
+}

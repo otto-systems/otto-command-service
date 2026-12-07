@@ -1,0 +1,49 @@
+{
+  "name": "maestro.context.get",
+  "description": "Get a context asset and optional version.",
+  "parameters": {
+    "type": "object",
+    "required": [
+      "contextId"
+    ],
+    "additionalProperties": false,
+    "properties": {
+      "contextId": {
+        "type": "string"
+      },
+      "version": {
+        "type": "string"
+      },
+      "actorId": {
+        "type": "string"
+      }
+    }
+  },
+  "returnType": {
+    "type": "object",
+    "additionalProperties": true
+  },
+  "errorTypes": [
+    "MaestroDomainCommandError"
+  ],
+  "permissions": [
+    "maestro:context:get"
+  ],
+  "routing": {
+    "handlerModule": "maestroDomains.mjs",
+    "handlerExport": "contextGet",
+    "exposedAs": [
+      "cli",
+      "api"
+    ],
+    "http": {
+      "method": "POST",
+      "path": "/v1/commands/maestro.context.get"
+    },
+    "cli": {
+      "group": "maestro-context",
+      "command": "get"
+    },
+    "operationId": "contextGet"
+  }
+}

@@ -1,0 +1,20 @@
+{
+  "name": "otto.diagnostics.run",
+  "description": "Run all or selected installed diagnostic packages.",
+  "parameters": {
+    "type": "object",
+    "additionalProperties": false,
+    "properties": { "packageIds": { "type": "array" } }
+  },
+  "returnType": { "type": "object", "required": ["ok", "results", "packages"] },
+  "errorTypes": ["DiagnosticsExecutionError"],
+  "permissions": ["diagnostics:execute"],
+  "routing": {
+    "handlerModule": "ottoDiagnostics.mjs",
+    "handlerExport": "run",
+    "exposedAs": ["api", "cli"],
+    "http": { "method": "POST", "path": "/v1/commands/otto/diagnostics/run" },
+    "cli": { "group": "otto", "command": "diagnostics run" },
+    "operationId": "ottoDiagnosticsRun"
+  }
+}

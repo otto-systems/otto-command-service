@@ -1,0 +1,48 @@
+{
+  "name": "standards.review.writeback",
+  "description": "Apply reviewer decisions back onto standards crosswalk rows.",
+  "parameters": {
+    "type": "object",
+    "required": ["crosswalk_matches", "decisions"],
+    "additionalProperties": false,
+    "properties": {
+      "crosswalk_matches": { "type": "array", "items": { "type": "object", "additionalProperties": true } },
+      "decisions": {
+        "type": "array",
+        "items": {
+          "type": "object",
+          "required": ["match_uid"],
+          "additionalProperties": false,
+          "properties": {
+            "match_uid": { "type": "string" },
+            "review_status": { "type": "string" },
+            "reviewer": { "type": "string" },
+            "review_date": { "type": "string" },
+            "rationale": { "type": "string" },
+            "updated_at": { "type": "string" }
+          }
+        }
+      }
+    }
+  },
+  "returnType": {
+    "type": "object",
+    "required": ["applied", "skipped", "crosswalk_matches"],
+    "additionalProperties": false,
+    "properties": {
+      "applied": { "type": "number" },
+      "skipped": { "type": "array", "items": { "type": "object", "additionalProperties": true } },
+      "crosswalk_matches": { "type": "array", "items": { "type": "object", "additionalProperties": true } }
+    }
+  },
+  "errorTypes": ["StandardsReviewWritebackError"],
+  "permissions": ["standards:write"],
+  "routing": {
+    "handlerModule": "standardsReviewWriteback.mjs",
+    "handlerExport": "handle",
+    "exposedAs": ["cli", "api"],
+    "http": { "method": "POST", "path": "/v1/commands/standards/review/writeback" },
+    "cli": { "group": "standards", "command": "review-writeback" },
+    "operationId": "standardsReviewWriteback"
+  }
+}

@@ -1,0 +1,35 @@
+{
+  "name": "standards.crosswalk.query",
+  "description": "Query crosswalk rows by NAD, external, or match type filters.",
+  "parameters": {
+    "type": "object",
+    "required": ["crosswalk_matches"],
+    "additionalProperties": false,
+    "properties": {
+      "nad_uid": { "type": "string" },
+      "external_uid": { "type": "string" },
+      "match_type": { "type": "string" },
+      "limit": { "type": "number" },
+      "crosswalk_matches": { "type": "array", "items": { "type": "object", "additionalProperties": true } }
+    }
+  },
+  "returnType": {
+    "type": "object",
+    "required": ["count", "matches"],
+    "additionalProperties": false,
+    "properties": {
+      "count": { "type": "number" },
+      "matches": { "type": "array", "items": { "type": "object", "additionalProperties": true } }
+    }
+  },
+  "errorTypes": ["StandardsCrosswalkQueryError"],
+  "permissions": ["standards:read"],
+  "routing": {
+    "handlerModule": "standardsCrosswalkQuery.mjs",
+    "handlerExport": "handle",
+    "exposedAs": ["cli", "api"],
+    "http": { "method": "POST", "path": "/v1/commands/standards/crosswalk/query" },
+    "cli": { "group": "standards", "command": "crosswalk-query" },
+    "operationId": "standardsCrosswalkQuery"
+  }
+}

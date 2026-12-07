@@ -1,0 +1,46 @@
+{
+  "name": "maestro.context.update",
+  "description": "Create a new context draft version.",
+  "parameters": {
+    "type": "object",
+    "required": [
+      "context"
+    ],
+    "additionalProperties": false,
+    "properties": {
+      "context": {
+        "type": "object"
+      },
+      "actorId": {
+        "type": "string"
+      }
+    }
+  },
+  "returnType": {
+    "type": "object",
+    "additionalProperties": true
+  },
+  "errorTypes": [
+    "MaestroDomainCommandError"
+  ],
+  "permissions": [
+    "maestro:context:update"
+  ],
+  "routing": {
+    "handlerModule": "maestroDomains.mjs",
+    "handlerExport": "contextUpdate",
+    "exposedAs": [
+      "cli",
+      "api"
+    ],
+    "http": {
+      "method": "POST",
+      "path": "/v1/commands/maestro.context.update"
+    },
+    "cli": {
+      "group": "maestro-context",
+      "command": "update"
+    },
+    "operationId": "contextUpdate"
+  }
+}

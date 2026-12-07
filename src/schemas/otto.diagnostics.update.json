@@ -1,0 +1,24 @@
+{
+  "name": "otto.diagnostics.update",
+  "description": "Update an installed diagnostic package.",
+  "parameters": {
+    "type": "object",
+    "required": ["packageId"],
+    "additionalProperties": false,
+    "properties": {
+      "packageId": { "type": "string" },
+      "version": { "type": "string" }
+    }
+  },
+  "returnType": { "type": "object", "required": ["ok", "package", "packages"] },
+  "errorTypes": ["DiagnosticsPackageError"],
+  "permissions": ["diagnostics:write"],
+  "routing": {
+    "handlerModule": "ottoDiagnostics.mjs",
+    "handlerExport": "update",
+    "exposedAs": ["api", "cli"],
+    "http": { "method": "POST", "path": "/v1/commands/otto/diagnostics/update" },
+    "cli": { "group": "otto", "command": "diagnostics update" },
+    "operationId": "ottoDiagnosticsUpdate"
+  }
+}

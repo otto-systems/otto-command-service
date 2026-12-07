@@ -1,0 +1,49 @@
+{
+  "name": "maestro.registry.get",
+  "description": "Get a canonical registry resource by identity and optional version.",
+  "parameters": {
+    "type": "object",
+    "required": [
+      "resourceId"
+    ],
+    "additionalProperties": false,
+    "properties": {
+      "resourceId": {
+        "type": "string"
+      },
+      "version": {
+        "type": "string"
+      },
+      "actorId": {
+        "type": "string"
+      }
+    }
+  },
+  "returnType": {
+    "type": "object",
+    "additionalProperties": true
+  },
+  "errorTypes": [
+    "MaestroDomainCommandError"
+  ],
+  "permissions": [
+    "maestro:registry:get"
+  ],
+  "routing": {
+    "handlerModule": "maestroDomains.mjs",
+    "handlerExport": "registryGet",
+    "exposedAs": [
+      "cli",
+      "api"
+    ],
+    "http": {
+      "method": "POST",
+      "path": "/v1/commands/maestro.registry.get"
+    },
+    "cli": {
+      "group": "maestro-registry",
+      "command": "get"
+    },
+    "operationId": "registryGet"
+  }
+}

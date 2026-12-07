@@ -1,0 +1,21 @@
+{
+  "name": "otto.logs.settings.save",
+  "description": "Persist Otto log retention settings.",
+  "parameters": {
+    "type": "object",
+    "required": ["settings"],
+    "additionalProperties": false,
+    "properties": { "settings": { "type": "object" } }
+  },
+  "returnType": { "type": "object", "required": ["ok", "settings"] },
+  "errorTypes": ["LogSettingsError"],
+  "permissions": ["logs:write"],
+  "routing": {
+    "handlerModule": "ottoLogSettings.mjs",
+    "handlerExport": "save",
+    "exposedAs": ["api", "cli"],
+    "http": { "method": "POST", "path": "/v1/commands/otto/logs/settings/save" },
+    "cli": { "group": "otto", "command": "logs settings save" },
+    "operationId": "ottoLogsSettingsSave"
+  }
+}

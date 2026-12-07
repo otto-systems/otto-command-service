@@ -1,0 +1,47 @@
+{
+  "name": "otto.logs.export",
+  "description": "Export filtered Otto notification log entries as CSV or JSONL.",
+  "parameters": {
+    "type": "object",
+    "required": ["format"],
+    "additionalProperties": false,
+    "properties": {
+      "format": {
+        "type": "string",
+        "enum": ["csv", "jsonl"]
+      },
+      "severity": {
+        "type": "string"
+      },
+      "source": {
+        "type": "string"
+      },
+      "search": {
+        "type": "string"
+      },
+      "limit": {
+        "type": "integer"
+      }
+    }
+  },
+  "returnType": {
+    "type": "object",
+    "additionalProperties": true
+  },
+  "errorTypes": ["OttoLogExportError"],
+  "permissions": ["logs:read"],
+  "routing": {
+    "handlerModule": "ottoNotification.mjs",
+    "handlerExport": "exportLogs",
+    "exposedAs": ["cli", "api"],
+    "http": {
+      "method": "POST",
+      "path": "/v1/commands/otto/logs/export"
+    },
+    "cli": {
+      "group": "otto-logs",
+      "command": "export"
+    },
+    "operationId": "ottoLogsExport"
+  }
+}

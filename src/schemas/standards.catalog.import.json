@@ -1,0 +1,40 @@
+{
+  "name": "standards.catalog.import",
+  "description": "Import standards catalog table rows from CSV/JSON payloads.",
+  "parameters": {
+    "type": "object",
+    "required": ["table", "content"],
+    "additionalProperties": false,
+    "properties": {
+      "table": { "type": "string", "enum": ["standards_catalog", "nad_anchor", "crosswalk_matches"] },
+      "format": { "type": "string", "enum": ["csv", "json", "jsonl"], "default": "csv" },
+      "mode": { "type": "string", "enum": ["validate_only", "apply"], "default": "validate_only" },
+      "content": { "type": "string" },
+      "strictUnknownColumns": { "type": "boolean", "default": false }
+    }
+  },
+  "returnType": {
+    "type": "object",
+    "required": ["table", "mode", "accepted", "rejected", "warnings", "errors", "records"],
+    "additionalProperties": false,
+    "properties": {
+      "table": { "type": "string" },
+      "mode": { "type": "string" },
+      "accepted": { "type": "number" },
+      "rejected": { "type": "number" },
+      "warnings": { "type": "number" },
+      "errors": { "type": "array", "items": { "type": "object", "additionalProperties": true } },
+      "records": { "type": "array", "items": { "type": "object", "additionalProperties": true } }
+    }
+  },
+  "errorTypes": ["StandardsCatalogImportError"],
+  "permissions": ["standards:write"],
+  "routing": {
+    "handlerModule": "standardsCatalogImport.mjs",
+    "handlerExport": "handle",
+    "exposedAs": ["cli", "api"],
+    "http": { "method": "POST", "path": "/v1/commands/standards/catalog/import" },
+    "cli": { "group": "standards", "command": "catalog-import" },
+    "operationId": "standardsCatalogImport"
+  }
+}

@@ -1,0 +1,49 @@
+{
+  "name": "maestro.context.archive",
+  "description": "Archive a deprecated context.",
+  "parameters": {
+    "type": "object",
+    "required": [
+      "contextId"
+    ],
+    "additionalProperties": false,
+    "properties": {
+      "contextId": {
+        "type": "string"
+      },
+      "reason": {
+        "type": "string"
+      },
+      "actorId": {
+        "type": "string"
+      }
+    }
+  },
+  "returnType": {
+    "type": "object",
+    "additionalProperties": true
+  },
+  "errorTypes": [
+    "MaestroDomainCommandError"
+  ],
+  "permissions": [
+    "maestro:context:archive"
+  ],
+  "routing": {
+    "handlerModule": "maestroDomains.mjs",
+    "handlerExport": "contextArchive",
+    "exposedAs": [
+      "cli",
+      "api"
+    ],
+    "http": {
+      "method": "POST",
+      "path": "/v1/commands/maestro.context.archive"
+    },
+    "cli": {
+      "group": "maestro-context",
+      "command": "archive"
+    },
+    "operationId": "contextArchive"
+  }
+}

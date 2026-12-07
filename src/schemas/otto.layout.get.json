@@ -1,0 +1,16 @@
+{
+  "name":"otto.layout.get",
+  "description":"Read the user's persisted Maestro UI layout.",
+  "parameters":{"type":"object","required":[],"additionalProperties":false,"properties":{}},
+  "returnType":{"type":"object","required":["ok","layout"],"additionalProperties":true},
+  "errorTypes":["LayoutError"],
+  "permissions":["layout:read"],
+  "routing":{
+    "handlerModule":"ottoLayout.mjs",
+    "handlerExport":"get",
+    "exposedAs":["api","cli"],
+    "http":{"method":"GET","path":"/v1/commands/otto/layout/get"},
+    "cli":{"group":"otto","command":"layout get"},
+    "operationId":"ottoLayoutGet"
+  }
+}

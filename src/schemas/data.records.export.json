@@ -1,0 +1,35 @@
+{
+  "name": "data.records.export",
+  "description": "Export records into json, jsonl, or csv content.",
+  "parameters": {
+    "type": "object",
+    "required": ["records"],
+    "additionalProperties": false,
+    "properties": {
+      "records": { "type": "array", "items": { "type": "object", "additionalProperties": true } },
+      "format": { "type": "string", "enum": ["json", "jsonl", "csv"], "default": "json" },
+      "pretty": { "type": "boolean", "default": false },
+      "columnOrder": { "type": "array", "items": { "type": "string" } }
+    }
+  },
+  "returnType": {
+    "type": "object",
+    "required": ["body", "format", "count"],
+    "additionalProperties": false,
+    "properties": {
+      "body": { "type": "string" },
+      "format": { "type": "string" },
+      "count": { "type": "number" }
+    }
+  },
+  "errorTypes": ["DataRecordsExportError"],
+  "permissions": ["data:read"],
+  "routing": {
+    "handlerModule": "dataRecordsExport.mjs",
+    "handlerExport": "handle",
+    "exposedAs": ["cli", "api"],
+    "http": { "method": "POST", "path": "/v1/commands/data/records/export" },
+    "cli": { "group": "data", "command": "records-export" },
+    "operationId": "dataRecordsExport"
+  }
+}

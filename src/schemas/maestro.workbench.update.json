@@ -1,0 +1,46 @@
+{
+  "name": "maestro.workbench.update",
+  "description": "Update a Draft Workbench composition session.",
+  "parameters": {
+    "type": "object",
+    "required": [
+      "session"
+    ],
+    "additionalProperties": false,
+    "properties": {
+      "session": {
+        "type": "object"
+      },
+      "actorId": {
+        "type": "string"
+      }
+    }
+  },
+  "returnType": {
+    "type": "object",
+    "additionalProperties": true
+  },
+  "errorTypes": [
+    "MaestroDomainCommandError"
+  ],
+  "permissions": [
+    "maestro:workbench:update"
+  ],
+  "routing": {
+    "handlerModule": "maestroDomains.mjs",
+    "handlerExport": "workbenchUpdate",
+    "exposedAs": [
+      "cli",
+      "api"
+    ],
+    "http": {
+      "method": "POST",
+      "path": "/v1/commands/maestro.workbench.update"
+    },
+    "cli": {
+      "group": "maestro-workbench",
+      "command": "update"
+    },
+    "operationId": "workbenchUpdate"
+  }
+}

@@ -1,0 +1,41 @@
+{
+  "name": "maestro.workbench.list",
+  "description": "List saved Workbench sessions.",
+  "parameters": {
+    "type": "object",
+    "required": [],
+    "additionalProperties": false,
+    "properties": {
+      "actorId": {
+        "type": "string"
+      }
+    }
+  },
+  "returnType": {
+    "type": "object",
+    "additionalProperties": true
+  },
+  "errorTypes": [
+    "MaestroDomainCommandError"
+  ],
+  "permissions": [
+    "maestro:workbench:list"
+  ],
+  "routing": {
+    "handlerModule": "maestroDomains.mjs",
+    "handlerExport": "workbenchList",
+    "exposedAs": [
+      "cli",
+      "api"
+    ],
+    "http": {
+      "method": "POST",
+      "path": "/v1/commands/maestro.workbench.list"
+    },
+    "cli": {
+      "group": "maestro-workbench",
+      "command": "list"
+    },
+    "operationId": "workbenchList"
+  }
+}

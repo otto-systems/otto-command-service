@@ -1,0 +1,16 @@
+{
+  "name":"otto.layout.reset",
+  "description":"Reset the user's Maestro UI layout to defaults.",
+  "parameters":{"type":"object","required":[],"additionalProperties":false,"properties":{}},
+  "returnType":{"type":"object","required":["ok","layout"],"additionalProperties":true},
+  "errorTypes":["LayoutError"],
+  "permissions":["layout:write"],
+  "routing":{
+    "handlerModule":"ottoLayout.mjs",
+    "handlerExport":"reset",
+    "exposedAs":["api","cli"],
+    "http":{"method":"POST","path":"/v1/commands/otto/layout/reset"},
+    "cli":{"group":"otto","command":"layout reset"},
+    "operationId":"ottoLayoutReset"
+  }
+}

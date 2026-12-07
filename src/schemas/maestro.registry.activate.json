@@ -1,0 +1,53 @@
+{
+  "name": "maestro.registry.activate",
+  "description": "Activate a registered canonical resource.",
+  "parameters": {
+    "type": "object",
+    "required": [
+      "resourceId",
+      "version"
+    ],
+    "additionalProperties": false,
+    "properties": {
+      "resourceId": {
+        "type": "string"
+      },
+      "version": {
+        "type": "string"
+      },
+      "reason": {
+        "type": "string"
+      },
+      "actorId": {
+        "type": "string"
+      }
+    }
+  },
+  "returnType": {
+    "type": "object",
+    "additionalProperties": true
+  },
+  "errorTypes": [
+    "MaestroDomainCommandError"
+  ],
+  "permissions": [
+    "maestro:registry:activate"
+  ],
+  "routing": {
+    "handlerModule": "maestroDomains.mjs",
+    "handlerExport": "registryActivate",
+    "exposedAs": [
+      "cli",
+      "api"
+    ],
+    "http": {
+      "method": "POST",
+      "path": "/v1/commands/maestro.registry.activate"
+    },
+    "cli": {
+      "group": "maestro-registry",
+      "command": "activate"
+    },
+    "operationId": "registryActivate"
+  }
+}

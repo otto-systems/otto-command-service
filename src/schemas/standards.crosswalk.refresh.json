@@ -1,0 +1,37 @@
+{
+  "name": "standards.crosswalk.refresh",
+  "description": "Build NAD-first ordered crosswalk rows for filtered scope.",
+  "parameters": {
+    "type": "object",
+    "required": ["nad_anchor", "crosswalk_matches"],
+    "additionalProperties": false,
+    "properties": {
+      "subject": { "type": "string" },
+      "grade_band": { "type": "string" },
+      "includeUnmatched": { "type": "boolean", "default": true },
+      "standards_catalog": { "type": "array", "items": { "type": "object", "additionalProperties": true } },
+      "nad_anchor": { "type": "array", "items": { "type": "object", "additionalProperties": true } },
+      "crosswalk_matches": { "type": "array", "items": { "type": "object", "additionalProperties": true } }
+    }
+  },
+  "returnType": {
+    "type": "object",
+    "required": ["count", "rows", "generatedAt"],
+    "additionalProperties": false,
+    "properties": {
+      "count": { "type": "number" },
+      "rows": { "type": "array", "items": { "type": "object", "additionalProperties": true } },
+      "generatedAt": { "type": "string" }
+    }
+  },
+  "errorTypes": ["StandardsCrosswalkRefreshError"],
+  "permissions": ["standards:read"],
+  "routing": {
+    "handlerModule": "standardsCrosswalkRefresh.mjs",
+    "handlerExport": "handle",
+    "exposedAs": ["cli", "api"],
+    "http": { "method": "POST", "path": "/v1/commands/standards/crosswalk/refresh" },
+    "cli": { "group": "standards", "command": "crosswalk-refresh" },
+    "operationId": "standardsCrosswalkRefresh"
+  }
+}

@@ -1,0 +1,34 @@
+{
+  "name": "ai.discovery.scan",
+  "description": "Scan the local machine for AI runtimes, models, MCP servers, endpoints, and repositories.",
+  "parameters": {
+    "type": "object",
+    "required": [],
+    "additionalProperties": false,
+    "properties": {
+      "rootPath": { "type": "string" }
+    }
+  },
+  "returnType": {
+    "type": "object",
+    "required": ["ok", "scannedAt", "resourceCount", "registryCount", "nodes"],
+    "additionalProperties": true,
+    "properties": {
+      "ok": { "type": "boolean" },
+      "scannedAt": { "type": "string" },
+      "resourceCount": { "type": "integer" },
+      "registryCount": { "type": "integer" },
+      "nodes": { "type": "array" }
+    }
+  },
+  "errorTypes": ["DiscoveryCommandError"],
+  "permissions": ["ai-discovery:read", "ai-discovery:execute"],
+  "routing": {
+    "handlerModule": "aiDiscovery.mjs",
+    "handlerExport": "scan",
+    "exposedAs": ["cli", "api"],
+    "http": { "method": "POST", "path": "/v1/commands/ai/discovery/scan" },
+    "cli": { "group": "ai", "command": "discovery scan" },
+    "operationId": "aiDiscoveryScan"
+  }
+}

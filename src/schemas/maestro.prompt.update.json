@@ -1,0 +1,46 @@
+{
+  "name": "maestro.prompt.update",
+  "description": "Create a new version of a prompt draft.",
+  "parameters": {
+    "type": "object",
+    "required": [
+      "prompt"
+    ],
+    "additionalProperties": false,
+    "properties": {
+      "prompt": {
+        "type": "object"
+      },
+      "actorId": {
+        "type": "string"
+      }
+    }
+  },
+  "returnType": {
+    "type": "object",
+    "additionalProperties": true
+  },
+  "errorTypes": [
+    "MaestroDomainCommandError"
+  ],
+  "permissions": [
+    "maestro:prompt:update"
+  ],
+  "routing": {
+    "handlerModule": "maestroDomains.mjs",
+    "handlerExport": "promptUpdate",
+    "exposedAs": [
+      "cli",
+      "api"
+    ],
+    "http": {
+      "method": "POST",
+      "path": "/v1/commands/maestro.prompt.update"
+    },
+    "cli": {
+      "group": "maestro-prompt",
+      "command": "update"
+    },
+    "operationId": "promptUpdate"
+  }
+}

@@ -1,0 +1,37 @@
+{
+  "name": "data.pack",
+  "description": "Package text content using optional compression and base64 encoding.",
+  "parameters": {
+    "type": "object",
+    "required": ["content"],
+    "additionalProperties": false,
+    "properties": {
+      "content": { "type": "string" },
+      "codec": { "type": "string", "enum": ["none", "gzip", "brotli"], "default": "none" },
+      "encoding": { "type": "string", "enum": ["base64"], "default": "base64" }
+    }
+  },
+  "returnType": {
+    "type": "object",
+    "required": ["encoded", "codec", "encoding", "originalBytes", "packagedBytes", "compressionRatio"],
+    "additionalProperties": false,
+    "properties": {
+      "encoded": { "type": "string" },
+      "codec": { "type": "string" },
+      "encoding": { "type": "string" },
+      "originalBytes": { "type": "number" },
+      "packagedBytes": { "type": "number" },
+      "compressionRatio": { "type": "number" }
+    }
+  },
+  "errorTypes": ["DataPackError"],
+  "permissions": ["data:write"],
+  "routing": {
+    "handlerModule": "dataPack.mjs",
+    "handlerExport": "handle",
+    "exposedAs": ["cli", "api"],
+    "http": { "method": "POST", "path": "/v1/commands/data/pack" },
+    "cli": { "group": "data", "command": "pack" },
+    "operationId": "dataPack"
+  }
+}

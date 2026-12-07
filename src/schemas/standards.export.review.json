@@ -1,0 +1,53 @@
+{
+  "name": "standards.export.review",
+  "description": "Export workbook-compatible CSV bundle for standards verification review.",
+  "parameters": {
+    "type": "object",
+    "required": ["standards_catalog", "nad_anchor", "crosswalk_matches"],
+    "additionalProperties": false,
+    "properties": {
+      "output": { "type": "string", "enum": ["csv_bundle"], "default": "csv_bundle" },
+      "subject": { "type": "string" },
+      "grade_band": { "type": "string" },
+      "standards_catalog": { "type": "array", "items": { "type": "object", "additionalProperties": true } },
+      "nad_anchor": { "type": "array", "items": { "type": "object", "additionalProperties": true } },
+      "crosswalk_matches": { "type": "array", "items": { "type": "object", "additionalProperties": true } },
+      "unmatched_external": { "type": "array", "items": { "type": "object", "additionalProperties": true } }
+    }
+  },
+  "returnType": {
+    "type": "object",
+    "required": ["format", "generatedAt", "sheetCount", "sheets", "reviewQueueCount"],
+    "additionalProperties": false,
+    "properties": {
+      "format": { "type": "string" },
+      "generatedAt": { "type": "string" },
+      "sheetCount": { "type": "number" },
+      "reviewQueueCount": { "type": "number" },
+      "sheets": {
+        "type": "array",
+        "items": {
+          "type": "object",
+          "required": ["name", "format", "body", "rowCount"],
+          "additionalProperties": false,
+          "properties": {
+            "name": { "type": "string" },
+            "format": { "type": "string" },
+            "body": { "type": "string" },
+            "rowCount": { "type": "number" }
+          }
+        }
+      }
+    }
+  },
+  "errorTypes": ["StandardsExportReviewError"],
+  "permissions": ["standards:read"],
+  "routing": {
+    "handlerModule": "standardsExportReview.mjs",
+    "handlerExport": "handle",
+    "exposedAs": ["cli", "api"],
+    "http": { "method": "POST", "path": "/v1/commands/standards/export/review" },
+    "cli": { "group": "standards", "command": "export-review" },
+    "operationId": "standardsExportReview"
+  }
+}

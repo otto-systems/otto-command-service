@@ -1,0 +1,44 @@
+{
+  "name": "maestro.prompt.list",
+  "description": "List canonical prompt assets.",
+  "parameters": {
+    "type": "object",
+    "required": [],
+    "additionalProperties": false,
+    "properties": {
+      "filter": {
+        "type": "object"
+      },
+      "actorId": {
+        "type": "string"
+      }
+    }
+  },
+  "returnType": {
+    "type": "object",
+    "additionalProperties": true
+  },
+  "errorTypes": [
+    "MaestroDomainCommandError"
+  ],
+  "permissions": [
+    "maestro:prompt:list"
+  ],
+  "routing": {
+    "handlerModule": "maestroDomains.mjs",
+    "handlerExport": "promptList",
+    "exposedAs": [
+      "cli",
+      "api"
+    ],
+    "http": {
+      "method": "POST",
+      "path": "/v1/commands/maestro.prompt.list"
+    },
+    "cli": {
+      "group": "maestro-prompt",
+      "command": "list"
+    },
+    "operationId": "promptList"
+  }
+}

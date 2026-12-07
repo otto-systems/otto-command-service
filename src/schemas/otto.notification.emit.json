@@ -1,0 +1,30 @@
+{
+  "name": "otto.notification.emit",
+  "description": "Emit a persistent Otto user-facing notification.",
+  "parameters": {
+    "type": "object",
+    "required": ["level", "source", "title", "message"],
+    "additionalProperties": false,
+    "properties": {
+      "level": { "type": "string" },
+      "source": { "type": "string" },
+      "title": { "type": "string" },
+      "message": { "type": "string" }
+    }
+  },
+  "returnType": {
+    "type": "object",
+    "required": ["ok", "entryId"],
+    "additionalProperties": true
+  },
+  "errorTypes": ["NotificationError"],
+  "permissions": ["notifications:emit"],
+  "routing": {
+    "handlerModule": "ottoNotification.mjs",
+    "handlerExport": "emit",
+    "exposedAs": ["api", "cli"],
+    "http": { "method": "POST", "path": "/v1/commands/otto/notification/emit" },
+    "cli": { "group": "otto", "command": "notification emit" },
+    "operationId": "ottoNotificationEmit"
+  }
+}

@@ -1,0 +1,46 @@
+{
+  "name": "maestro.registry.register",
+  "description": "Register a canonical Maestro provider, model, tool, or resource.",
+  "parameters": {
+    "type": "object",
+    "required": [
+      "resource"
+    ],
+    "additionalProperties": false,
+    "properties": {
+      "resource": {
+        "type": "object"
+      },
+      "actorId": {
+        "type": "string"
+      }
+    }
+  },
+  "returnType": {
+    "type": "object",
+    "additionalProperties": true
+  },
+  "errorTypes": [
+    "MaestroDomainCommandError"
+  ],
+  "permissions": [
+    "maestro:registry:register"
+  ],
+  "routing": {
+    "handlerModule": "maestroDomains.mjs",
+    "handlerExport": "registryRegister",
+    "exposedAs": [
+      "cli",
+      "api"
+    ],
+    "http": {
+      "method": "POST",
+      "path": "/v1/commands/maestro.registry.register"
+    },
+    "cli": {
+      "group": "maestro-registry",
+      "command": "register"
+    },
+    "operationId": "registryRegister"
+  }
+}

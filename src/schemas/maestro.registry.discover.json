@@ -1,0 +1,46 @@
+{
+  "name": "maestro.registry.discover",
+  "description": "Record a discovered resource before registration.",
+  "parameters": {
+    "type": "object",
+    "required": [
+      "resource"
+    ],
+    "additionalProperties": false,
+    "properties": {
+      "resource": {
+        "type": "object"
+      },
+      "actorId": {
+        "type": "string"
+      }
+    }
+  },
+  "returnType": {
+    "type": "object",
+    "additionalProperties": true
+  },
+  "errorTypes": [
+    "MaestroDomainCommandError"
+  ],
+  "permissions": [
+    "maestro:registry:discover"
+  ],
+  "routing": {
+    "handlerModule": "maestroDomains.mjs",
+    "handlerExport": "registryDiscover",
+    "exposedAs": [
+      "cli",
+      "api"
+    ],
+    "http": {
+      "method": "POST",
+      "path": "/v1/commands/maestro.registry.discover"
+    },
+    "cli": {
+      "group": "maestro-registry",
+      "command": "discover"
+    },
+    "operationId": "registryDiscover"
+  }
+}

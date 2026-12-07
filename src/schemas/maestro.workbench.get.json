@@ -1,0 +1,49 @@
+{
+  "name": "maestro.workbench.get",
+  "description": "Get a saved Workbench session.",
+  "parameters": {
+    "type": "object",
+    "required": [
+      "sessionId"
+    ],
+    "additionalProperties": false,
+    "properties": {
+      "sessionId": {
+        "type": "string"
+      },
+      "version": {
+        "type": "string"
+      },
+      "actorId": {
+        "type": "string"
+      }
+    }
+  },
+  "returnType": {
+    "type": "object",
+    "additionalProperties": true
+  },
+  "errorTypes": [
+    "MaestroDomainCommandError"
+  ],
+  "permissions": [
+    "maestro:workbench:get"
+  ],
+  "routing": {
+    "handlerModule": "maestroDomains.mjs",
+    "handlerExport": "workbenchGet",
+    "exposedAs": [
+      "cli",
+      "api"
+    ],
+    "http": {
+      "method": "POST",
+      "path": "/v1/commands/maestro.workbench.get"
+    },
+    "cli": {
+      "group": "maestro-workbench",
+      "command": "get"
+    },
+    "operationId": "workbenchGet"
+  }
+}

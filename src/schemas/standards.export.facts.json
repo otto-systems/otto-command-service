@@ -1,0 +1,66 @@
+{
+  "name": "standards.export.facts",
+  "description": "Generate FACTS-ready CSV output from approved standards mappings.",
+  "parameters": {
+    "type": "object",
+    "required": ["standards_catalog", "nad_anchor", "crosswalk_matches"],
+    "additionalProperties": false,
+    "properties": {
+      "subject": { "type": "string" },
+      "subjects": { "type": "array", "items": { "type": "string" } },
+      "grade_band": { "type": "string" },
+      "review_status": { "type": "string", "default": "approved" },
+      "dedupe": { "type": "boolean", "default": true },
+      "standards_catalog": { "type": "array", "items": { "type": "object", "additionalProperties": true } },
+      "nad_anchor": { "type": "array", "items": { "type": "object", "additionalProperties": true } },
+      "crosswalk_matches": { "type": "array", "items": { "type": "object", "additionalProperties": true } }
+    }
+  },
+  "returnType": {
+    "type": "object",
+    "required": ["format", "generatedAt", "rowCount", "body", "subjectCoverage", "duplicateSummary", "qaChecklist", "qaPassed"],
+    "additionalProperties": false,
+    "properties": {
+      "format": { "type": "string" },
+      "generatedAt": { "type": "string" },
+      "rowCount": { "type": "number" },
+      "body": { "type": "string" },
+      "subjectCoverage": { "type": "array", "items": { "type": "string" } },
+      "qaPassed": { "type": "boolean" },
+      "duplicateSummary": {
+        "type": "object",
+        "required": ["dedupeEnabled", "duplicatesDetected", "duplicatesSuppressed", "remainingDuplicates"],
+        "additionalProperties": false,
+        "properties": {
+          "dedupeEnabled": { "type": "boolean" },
+          "duplicatesDetected": { "type": "number" },
+          "duplicatesSuppressed": { "type": "number" },
+          "remainingDuplicates": { "type": "number" }
+        }
+      },
+      "qaChecklist": {
+        "type": "array",
+        "items": {
+          "type": "object",
+          "required": ["id", "passed", "detail"],
+          "additionalProperties": false,
+          "properties": {
+            "id": { "type": "string" },
+            "passed": { "type": "boolean" },
+            "detail": { "type": "string" }
+          }
+        }
+      }
+    }
+  },
+  "errorTypes": ["StandardsExportFactsError"],
+  "permissions": ["standards:read"],
+  "routing": {
+    "handlerModule": "standardsExportFacts.mjs",
+    "handlerExport": "handle",
+    "exposedAs": ["cli", "api"],
+    "http": { "method": "POST", "path": "/v1/commands/standards/export/facts" },
+    "cli": { "group": "standards", "command": "export-facts" },
+    "operationId": "standardsExportFacts"
+  }
+}

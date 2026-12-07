@@ -1,0 +1,49 @@
+{
+  "name": "maestro.prompt.get",
+  "description": "Get a prompt asset and optional version.",
+  "parameters": {
+    "type": "object",
+    "required": [
+      "promptId"
+    ],
+    "additionalProperties": false,
+    "properties": {
+      "promptId": {
+        "type": "string"
+      },
+      "version": {
+        "type": "string"
+      },
+      "actorId": {
+        "type": "string"
+      }
+    }
+  },
+  "returnType": {
+    "type": "object",
+    "additionalProperties": true
+  },
+  "errorTypes": [
+    "MaestroDomainCommandError"
+  ],
+  "permissions": [
+    "maestro:prompt:get"
+  ],
+  "routing": {
+    "handlerModule": "maestroDomains.mjs",
+    "handlerExport": "promptGet",
+    "exposedAs": [
+      "cli",
+      "api"
+    ],
+    "http": {
+      "method": "POST",
+      "path": "/v1/commands/maestro.prompt.get"
+    },
+    "cli": {
+      "group": "maestro-prompt",
+      "command": "get"
+    },
+    "operationId": "promptGet"
+  }
+}

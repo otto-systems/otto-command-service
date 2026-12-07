@@ -1,0 +1,49 @@
+{
+  "name": "maestro.prompt.deprecate",
+  "description": "Deprecate a shared prompt.",
+  "parameters": {
+    "type": "object",
+    "required": [
+      "promptId"
+    ],
+    "additionalProperties": false,
+    "properties": {
+      "promptId": {
+        "type": "string"
+      },
+      "reason": {
+        "type": "string"
+      },
+      "actorId": {
+        "type": "string"
+      }
+    }
+  },
+  "returnType": {
+    "type": "object",
+    "additionalProperties": true
+  },
+  "errorTypes": [
+    "MaestroDomainCommandError"
+  ],
+  "permissions": [
+    "maestro:prompt:deprecate"
+  ],
+  "routing": {
+    "handlerModule": "maestroDomains.mjs",
+    "handlerExport": "promptDeprecate",
+    "exposedAs": [
+      "cli",
+      "api"
+    ],
+    "http": {
+      "method": "POST",
+      "path": "/v1/commands/maestro.prompt.deprecate"
+    },
+    "cli": {
+      "group": "maestro-prompt",
+      "command": "deprecate"
+    },
+    "operationId": "promptDeprecate"
+  }
+}

@@ -1,0 +1,21 @@
+{
+  "name":"otto.layout.save",
+  "description":"Persist the user's Maestro UI layout.",
+  "parameters":{
+    "type":"object",
+    "required":["layout"],
+    "additionalProperties":false,
+    "properties":{"layout":{"type":"object"}}
+  },
+  "returnType":{"type":"object","required":["ok"],"additionalProperties":true},
+  "errorTypes":["LayoutError"],
+  "permissions":["layout:write"],
+  "routing":{
+    "handlerModule":"ottoLayout.mjs",
+    "handlerExport":"save",
+    "exposedAs":["api","cli"],
+    "http":{"method":"POST","path":"/v1/commands/otto/layout/save"},
+    "cli":{"group":"otto","command":"layout save"},
+    "operationId":"ottoLayoutSave"
+  }
+}

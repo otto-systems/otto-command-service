@@ -1,0 +1,46 @@
+{
+  "name": "maestro.prompt.create",
+  "description": "Create a versioned prompt draft.",
+  "parameters": {
+    "type": "object",
+    "required": [
+      "prompt"
+    ],
+    "additionalProperties": false,
+    "properties": {
+      "prompt": {
+        "type": "object"
+      },
+      "actorId": {
+        "type": "string"
+      }
+    }
+  },
+  "returnType": {
+    "type": "object",
+    "additionalProperties": true
+  },
+  "errorTypes": [
+    "MaestroDomainCommandError"
+  ],
+  "permissions": [
+    "maestro:prompt:create"
+  ],
+  "routing": {
+    "handlerModule": "maestroDomains.mjs",
+    "handlerExport": "promptCreate",
+    "exposedAs": [
+      "cli",
+      "api"
+    ],
+    "http": {
+      "method": "POST",
+      "path": "/v1/commands/maestro.prompt.create"
+    },
+    "cli": {
+      "group": "maestro-prompt",
+      "command": "create"
+    },
+    "operationId": "promptCreate"
+  }
+}

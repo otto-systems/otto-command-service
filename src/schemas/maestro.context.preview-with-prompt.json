@@ -1,0 +1,62 @@
+{
+  "name": "maestro.context.preview-with-prompt",
+  "description": "Compose a prompt and context preview without provider inference.",
+  "parameters": {
+    "type": "object",
+    "required": [
+      "promptId",
+      "promptVersion",
+      "contextId",
+      "version",
+      "values"
+    ],
+    "additionalProperties": false,
+    "properties": {
+      "promptId": {
+        "type": "string"
+      },
+      "promptVersion": {
+        "type": "string"
+      },
+      "contextId": {
+        "type": "string"
+      },
+      "version": {
+        "type": "string"
+      },
+      "values": {
+        "type": "object"
+      },
+      "actorId": {
+        "type": "string"
+      }
+    }
+  },
+  "returnType": {
+    "type": "object",
+    "additionalProperties": true
+  },
+  "errorTypes": [
+    "MaestroDomainCommandError"
+  ],
+  "permissions": [
+    "maestro:context:preview-with-prompt"
+  ],
+  "routing": {
+    "handlerModule": "maestroDomains.mjs",
+    "handlerExport": "contextPreviewWithPrompt",
+    "exposedAs": [
+      "cli",
+      "api"
+    ],
+    "http": {
+      "method": "POST",
+      "path": "/v1/commands/maestro.context.preview-with-prompt"
+    },
+    "cli": {
+      "group": "maestro-context",
+      "command": "preview-with-prompt"
+    },
+    "operationId": "contextPreviewWithPrompt"
+  }
+}

@@ -1,0 +1,49 @@
+{
+  "name": "maestro.workbench.compose",
+  "description": "Compose a local Workbench preview without provider inference.",
+  "parameters": {
+    "type": "object",
+    "required": [
+      "sessionId"
+    ],
+    "additionalProperties": false,
+    "properties": {
+      "sessionId": {
+        "type": "string"
+      },
+      "version": {
+        "type": "string"
+      },
+      "actorId": {
+        "type": "string"
+      }
+    }
+  },
+  "returnType": {
+    "type": "object",
+    "additionalProperties": true
+  },
+  "errorTypes": [
+    "MaestroDomainCommandError"
+  ],
+  "permissions": [
+    "maestro:workbench:compose"
+  ],
+  "routing": {
+    "handlerModule": "maestroDomains.mjs",
+    "handlerExport": "workbenchCompose",
+    "exposedAs": [
+      "cli",
+      "api"
+    ],
+    "http": {
+      "method": "POST",
+      "path": "/v1/commands/maestro.workbench.compose"
+    },
+    "cli": {
+      "group": "maestro-workbench",
+      "command": "compose"
+    },
+    "operationId": "workbenchCompose"
+  }
+}
